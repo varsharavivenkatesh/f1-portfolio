@@ -1,51 +1,47 @@
-#  F1 Telemetry Portfolio 
-https://varsha-ravivenkatesh.vercel.app/
+# Varsha #07 — F1 portfolio
 
-A high-performance, responsive portfolio application designed to mimic a professional Formula 1 race engineer's dashboard and telemetry tracking feed. 
+A scroll-driven, F1-themed portfolio built with Next.js 15, Motion, and Lenis.
 
-This project maps my academic milestones, software engineering internships, and research history as individual data sectors along a custom vector-traced racing circuit.
-
-![System Status](https://img.shields.io/badge/SYSTEM__STATUS-ONLINE-green?style=flat-square&logo=font-mono)
-![Stack](https://img.shields.io/badge/STACK-Next.js%20%7C%20Tailwind%20%7C%20Framer%20Motion-red?style=flat-square)
-
----
-
-##  Tech Stack & Telemetry Core
-
-* **Frontend Architecture:** Next.js (App Router) & React
-* **Styling & UI Layers:** Tailwind CSS (Monospace/Sci-Fi Theme)
-* **Motion Graphics:** Framer Motion (AnimatePresence sector state transitions)
-* **Responsive Engine:** Inline SVG Canvas Coordinate Mapping (`viewBox="0 0 1000 650"`)
-
----
-
-##  Features
-
-### 1. Vector-Traced Circuit Canvas
-Unlike basic image layouts that shift or break on mobile screens, the track layout utilizes an inline mathematical SVG vector map. The circuit shapes and sector bounds are dynamically calculated inside a single coordinate grid, making the entire display completely responsive without a single pixel of drift.
-
-### 2. Live Sector Illumination
-When a user toggles a career milestone via the timeline or details panel, the matching telemetry track sector dynamically lights up with its designated sector color scheme (ISU, Kingland, DataMavenz, D4, or Buildertrend).
-
-### 3. Chronological Diagnostic Feed
-Selecting a sector streams deep-dive chronicle logs detailing core engineering responsibilities, production tech stacks (C#, .NET, SQL, React, Python), and development methodologies.
-
-
----
-
-## Local Deployment
-
-To run the telemetry dashboard locally on your machine, execute the following commands:
+## Run it
 
 ```bash
-# Clone the repository
-git clone [https://github.com/varsharavivenkatesh/f1-portfolio.git](https://github.com/varsharavivenkatesh/f1-portfolio.git)
-
-# Navigate into the project directory
-cd f1-portfolio
-
-# Install project dependencies
 npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export to /out (Vercel picks this up automatically)
+```
 
-# Boot up the local development server
-npm run dev
+## Before you deploy
+
+1. **Resume:** put it at `public/resume.pdf`.
+2. **Company logos:** copy your logo files into `public/logos/` with these names:
+   `kingland.png`, `datamavenz.png`, `d4.png`, `buildertrend.png`, `garmin.png`
+   (`iowa-state.png`, `isu-cs.png` and `fashion-show.png` are already there).
+   Any missing logo shows an initials badge instead.
+3. **Project screenshots:** drop images into `public/projects/` named
+   `gfe-bill-auditor.png`, `job-scheduler.png`, `purenest.png`, `finally-cooking.png`,
+   `ingredient-analyzer.png`, `mood-journal.png` (16:9 looks best). Missing ones show a placeholder.
+4. Optional: add `href` to any project in `lib/content.ts` to show an "Open the garage" button.
+
+All copy lives in `lib/content.ts`.
+
+## Sections
+
+| Lap | Component | What happens on scroll |
+| --- | --- | --- |
+| Start | `LightsOut.tsx`, `Hero.tsx` | Five start lights, then the car launches in and drives off as you scroll |
+| Driver | `DriverCard.tsx` | Card rises and rotates in, tilts with the pointer, flips on click, then dissolves into a spinning chrome helmet |
+| Tyres | `Tyres.tsx` | Each skill group is a tyre compound that rolls off the rack, shows its skills, and rolls away |
+| Circuit | `Track.tsx` | Racing line draws around the track; the car passes sectors, each opens a role. Click any sector |
+| Onboard | `Cockpit.tsx` | Camera drops into the cockpit; each extracurricular shows on the heads-up display, picked by scroll or the steering-wheel buttons |
+| Garage | `Garage.tsx` | Horizontal pit lane; each garage door rolls up to reveal a project |
+| Finish | `Finale.tsx` | Car crosses the line, chequered flag, podium with Resume / LinkedIn / GitHub, confetti |
+
+`components/primitives.tsx` has small Motion Primitives–style helpers (TextEffect, Tilt, Magnetic).
+Reduced-motion users get no smooth scroll, no intro and no looping effects.
+
+## Other project-section ideas (swap in later)
+
+- **Telemetry dashboard**: each project as a race-engineer screen with stack shown as tyre compounds and stats as gauges.
+- **Grand Prix calendar**: projects as race weekends with a flip-open "race report".
+- **Pit board flip cards**: swinging pit-wall boards that flip to show each project.
+- **Onboard camera**: a cockpit view where each project plays as the "lap" on the car's dash screen.
